@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mdtrail"
+version = "1.0.0"
+description = "Check local Markdown links, images, path casing and heading anchors offline."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "mdtrail contributors" }]
+keywords = ["markdown", "links", "documentation", "linter", "cli"]
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Documentation",
+    "Typing :: Typed",
+]
+dependencies = ["markdown-it-py>=4.3,<5"]
+
+[project.urls]
+Repository = "https://github.com/Tuffblockm32/mdtrail"
+Issues = "https://github.com/Tuffblockm32/mdtrail/issues"
+
+[project.scripts]
+mdtrail = "mdtrail.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.15,<3",
+    "pytest>=8.3,<10",
+    "pytest-cov>=6,<8",
+    "ruff>=0.12,<1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mdtrail"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src", "/tests", "/README.md", "/CONTRIBUTING.md", "/LICENSE",
+    "/pyproject.toml", "/uv.lock", "/.github/workflows/ci.yml", "/.gitattributes",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-config --strict-markers -ra"
+
+[tool.coverage.run]
+branch = true
+source = ["mdtrail"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 90
+
+[tool.ruff]
+target-version = "py311"
+line-length = 96
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src", "tests"]
+warn_unreachable = true
